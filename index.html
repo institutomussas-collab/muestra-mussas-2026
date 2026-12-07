@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Instituto Mussas — Muestra Anual N° 19 (2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-stage: #070a09;
+      --bg-card: #0e1412;
+      --bg-card-2: #131c19;
+      --cyan: #00DDC4;
+      --cyan-soft: rgba(0, 221, 196, 0.14);
+      --cyan-border: rgba(0, 221, 196, 0.34);
+      --fuchsia: #FF1E8A;
+      --fuchsia-soft: rgba(255, 30, 138, 0.16);
+      --fuchsia-border: rgba(255, 30, 138, 0.38);
+      --gold: #C79E46;
+      --white: #f6faf9;
+      --muted: rgba(246, 250, 249, 0.72);
+      --muted-2: rgba(246, 250, 249, 0.48);
+      --line: rgba(246, 250, 249, 0.12);
+      --wa: #25D366;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-stage);
+      color: var(--white);
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 88px 0;
+      background:
+        radial-gradient(circle at 12% 4%, rgba(0, 221, 196, 0.18), transparent 44%),
+        radial-gradient(circle at 88% 8%, rgba(255, 30, 138, 0.18), transparent 46%),
+        radial-gradient(circle at 50% 65%, rgba(0, 221, 196, 0.07), transparent 60%),
+        var(--bg-stage);
+      color: var(--white);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 4px 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 18px;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    .topbar-brand-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+      color: var(--white);
+      line-height: 1.05;
+    }
+
+    .topbar-brand-sub {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-top: 2px;
+    }
+
+    .pill-edition {
+      background: linear-gradient(135deg, rgba(255, 30, 138, 0.22), rgba(0, 221, 196, 0.18));
+      border: 1px solid var(--fuchsia-border);
+      color: var(--white);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Hero Hub */
+    .hero {
+      background: linear-gradient(165deg, rgba(19, 28, 25, 0.96) 0%, rgba(11, 16, 14, 0.98) 100%);
+      border: 1px solid var(--cyan-border);
+      border-radius: 26px;
+      padding: 24px 18px 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 30, 138, 0.14);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--cyan), var(--fuchsia), var(--cyan));
+    }
+
+    .mussas-emblem-wrap {
+      width: 156px;
+      height: 156px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid var(--cyan);
+      box-shadow: 0 10px 30px rgba(0, 221, 196, 0.25), 0 0 0 3px rgba(255, 30, 138, 0.42);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mussas-emblem-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 6px;
+      display: block;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--fuchsia);
+      background: var(--fuchsia-soft);
+      border: 1px solid var(--fuchsia-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      margin: 0 0 8px;
+      font-size: 1.65rem;
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-title span {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .hero-quote {
+      margin: 0 auto 14px;
+      max-width: 380px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--white);
+      opacity: 0.92;
+    }
+
+    .milestone-banner {
+      background: rgba(255, 30, 138, 0.11);
+      border: 1px solid rgba(255, 30, 138, 0.35);
+      border-radius: 16px;
+      padding: 11px 14px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+
+    .milestone-banner strong {
+      color: var(--cyan);
+    }
+
+    .fjb-badge-card {
+      background: #ffffff;
+      color: #141414;
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .fjb-badge-label {
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+
+    .fjb-badge-sub {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: #181818;
+      line-height: 1.25;
+    }
+
+    .fjb-logo-box {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Hub 5 Buttons */
+    .hub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hub-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      text-decoration: none;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 15px 14px;
+      color: var(--white);
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .hub-btn:active {
+      transform: scale(0.98);
+    }
+
+    .hub-btn.primary {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      background: linear-gradient(125deg, rgba(0, 221, 196, 0.2), rgba(255, 30, 138, 0.16));
+      border-color: var(--cyan);
+      padding: 17px 16px;
+    }
+
+    .hub-btn.accent-fuchsia {
+      border-color: var(--fuchsia-border);
+    }
+
+    .hub-btn.accent-cyan {
+      border-color: var(--cyan-border);
+    }
+
+    .hub-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      font-weight: 800;
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border: 1px solid var(--cyan-border);
+      flex-shrink: 0;
+    }
+
+    .hub-btn.accent-fuchsia .hub-icon,
+    .hub-btn.primary .hub-icon-right {
+      background: var(--fuchsia-soft);
+      color: var(--fuchsia);
+      border-color: var(--fuchsia-border);
+    }
+
+    .hub-btn-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.2;
+      display: block;
+    }
+
+    .hub-btn-desc {
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.35;
+      display: block;
+      margin-top: 3px;
+    }
+
+    /* Sections */
+    .section-block {
+      margin-top: 28px;
+      scroll-margin-top: 16px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-tag {
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--fuchsia);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .section-title span {
+      color: var(--cyan);
+    }
+
+    .back-top {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--cyan);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    /* Search & Filter */
+    .controls-box {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-stage);
+      border: 1px solid var(--cyan-border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      color: var(--white);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .search-input::placeholder {
+      color: var(--muted-2);
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--bg-card-2);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--cyan);
+      color: #05110f;
+      border-color: var(--cyan);
+    }
+
+    .filter-btn.fav-filter.active {
+      background: var(--fuchsia);
+      color: #ffffff;
+      border-color: var(--fuchsia);
+    }
+
+    .block-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 15px;
+      border-radius: 14px;
+      margin: 18px 0 12px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .block-banner.b1 {
+      background: linear-gradient(90deg, rgba(0, 221, 196, 0.2), rgba(0, 221, 196, 0.04));
+      border-left: 4px solid var(--cyan);
+      color: var(--cyan);
+    }
+
+    .block-banner.b2 {
+      background: linear-gradient(90deg, rgba(255, 30, 138, 0.22), rgba(255, 30, 138, 0.04));
+      border-left: 4px solid var(--fuchsia);
+      color: #ff6ab2;
+    }
+
+    .interval-box {
+      text-align: center;
+      padding: 14px 16px;
+      margin: 18px 0;
+      border-radius: 16px;
+      border: 1px dashed var(--fuchsia-border);
+      background: rgba(255, 30, 138, 0.08);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .choreo-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .choreo-card.is-fav {
+      border-color: var(--fuchsia-border);
+      background: linear-gradient(135deg, rgba(255, 30, 138, 0.08), var(--bg-card));
+    }
+
+    .choreo-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--cyan-soft);
+      border: 1px solid var(--cyan-border);
+      color: var(--cyan);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .choreo-num small {
+      font-size: 0.52rem;
+      letter-spacing: 0.08em;
+      opacity: 0.85;
+      margin-bottom: 2px;
+    }
+
+    .choreo-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .choreo-group {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.25;
+    }
+
+    .choreo-song {
+      font-size: 0.8rem;
+      color: var(--cyan);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .choreo-prof {
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .fav-btn {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .fav-btn.active {
+      background: var(--fuchsia-soft);
+      border-color: var(--fuchsia);
+      color: var(--fuchsia);
+    }
+
+    .finale-note {
+      background: linear-gradient(135deg, rgba(0, 221, 196, 0.14), rgba(255, 30, 138, 0.14));
+      border: 1px solid var(--cyan-border);
+      border-radius: 18px;
+      padding: 15px 16px;
+      margin-top: 14px;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--white);
+    }
+
+    .finale-note strong {
+      color: var(--cyan);
+    }
+
+    /* Info & Staff Cards */
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 17px 16px;
+      margin-bottom: 14px;
+    }
+
+    .panel-card.fuchsia-border {
+      border-color: var(--fuchsia-border);
+    }
+
+    .panel-card.cyan-border {
+      border-color: var(--cyan-border);
+    }
+
+    .director-box {
+      background: linear-gradient(135deg, rgba(255, 30, 138, 0.18), rgba(0, 221, 196, 0.12));
+      border: 1px solid var(--fuchsia);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .role-badge {
+      display: inline-block;
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--fuchsia);
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .staff-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .staff-item {
+      background: var(--bg-card-2);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 13px;
+    }
+
+    .staff-name {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .staff-area {
+      font-size: 0.74rem;
+      color: var(--cyan);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .facts-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .facts-list li {
+      margin-bottom: 6px;
+    }
+
+    .facts-list strong {
+      color: var(--white);
+    }
+
+    /* Fixed Profesorado Photos Gallery (Read-only) */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .gallery-thumb {
+      display: block;
+      aspect-ratio: 3 / 4;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--cyan-border);
+      background: var(--bg-card-2);
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(5, 8, 7, 0.94);
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 460px;
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--cyan-border);
+      border-radius: 20px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 68vh;
+      border-radius: 14px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 12px;
+    }
+
+    .lightbox-caption {
+      font-size: 0.82rem;
+      color: var(--white);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .btn-primary-cyan,
+    .btn-primary-fuchsia,
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      text-decoration: none;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+
+    .btn-primary-cyan {
+      background: var(--cyan);
+      color: #05110f;
+    }
+
+    .btn-primary-fuchsia {
+      background: var(--fuchsia);
+      color: #ffffff;
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #06180d;
+      margin-top: 10px;
+    }
+
+    .disc-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .disc-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--line);
+      color: var(--white);
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 24px 14px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    /* Bottom Fixed Dock */
+    .bottom-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 100;
+      background: rgba(9, 13, 12, 0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line);
+      padding: 8px 10px;
+    }
+
+    .bottom-dock-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .dock-link {
+      text-decoration: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 2px;
+      border-radius: 10px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      gap: 2px;
+    }
+
+    .dock-link span:first-child {
+      font-size: 0.92rem;
+      color: var(--cyan);
+    }
+
+    .dock-link:nth-child(3) span:first-child,
+    .dock-link:nth-child(4) span:first-child {
+      color: var(--fuchsia);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="top">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <a class="topbar-brand" href="#top">
+        <div>
+          <div class="topbar-brand-title">Mussas</div>
+          <div class="topbar-brand-sub">Instituto de Danza · Desde 2008</div>
+        </div>
+      </a>
+      <span class="pill-edition">Muestra N° 19 · 2026</span>
+    </header>
+
+    <!-- Portada / Hub -->
+    <section class="hero" aria-label="Portada Instituto Mussas">
+      <div class="mussas-emblem-wrap" title="Mussas — Baila como si nadie te estuviera mirando">
+        <img
+          src="logo.png"
+          alt="Logo oficial de Mussas con bailarina en salto y frase circular Baila como si nadie te estuviera mirando"
+          class="mussas-emblem-img"
+        />
+      </div>
+
+      <div class="hero-kicker">Programa Digital Oficial · 2026</div>
+      <h1 class="hero-title">Instituto <span>Mussas</span></h1>
+      <p class="hero-quote">“Baila como si nadie te estuviera mirando.”</p>
+
+      <div class="milestone-banner">
+        <strong>Muestra Anual N° 19</strong> · Estudio abierto en <strong>2008</strong> · Camino a nuestra gran <strong>Muestra N° 20 en 2027</strong>.
+      </div>
+
+      <div class="fjb-badge-card">
+        <div>
+          <div class="fjb-badge-label">Estudio Homologado</div>
+          <div class="fjb-badge-sub">Certificación avalada por Fundación Julio Bocca</div>
+        </div>
+        <div class="fjb-logo-box" aria-label="Fundación Julio Bocca">
+          <svg width="136" height="44" viewBox="0 0 360 115" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Fundación Julio Bocca">
+            <rect x="24" y="18" width="12" height="58" rx="4" fill="#141414" />
+            <path d="M48 16 H84 V23 H70 V76 C70 91 60 99 45 99 C38 99 33 96 31 92 C30 89 33 85 37 85 C41 85 43 88 45 88 C51 88 55 83 55 75 V23 H48 Z" fill="#141414" />
+            <path d="M55 86 C55 95 48 100 40 100 C34 100 30 96 31 91 C32 87 36 85 40 87 C44 89 48 89 55 86 Z" fill="#A9863D" />
+            <path d="M76 23 H99 C110 23 116 28 116 36 C116 42 112 46 106 48 C114 50 119 55 119 62 C119 71 111 77 99 77 H76 Z M88 30 V45 H97 C102 45 105 42 105 37 C105 32 102 30 97 30 Z M88 52 V70 H98 C104 70 107 67 107 61 C107 55 104 52 98 52 Z" fill="#141414" />
+            <text x="132" y="34" fill="#A9863D" font-family="Montserrat, sans-serif" font-size="14" font-weight="700" letter-spacing="2.2">FUNDACIÓN</text>
+            <text x="131" y="64" fill="#141414" font-family="Montserrat, sans-serif" font-size="31" font-weight="300" letter-spacing="1.5">JULIO <tspan font-weight="800" letter-spacing="1">BOCCA</tspan></text>
+            <text x="333" y="47" fill="#141414" font-family="Montserrat, sans-serif" font-size="13" font-weight="700">®</text>
+            <line x1="132" y1="73" x2="346" y2="73" stroke="#141414" stroke-width="1.2" />
+            <text x="132" y="88" fill="#333333" font-family="Montserrat, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.9">MIEMBRO DEL CONSEJO INTERNACIONAL DE LA DANZA</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Botones de Acceso Rápido -->
+    <nav class="hub-grid" aria-label="Accesos principales del programa">
+      <a class="hub-btn primary" href="#orden-escenario">
+        <div>
+          <span class="hub-btn-title">Orden de Escenario · 31 Coreografías</span>
+          <span class="hub-btn-desc">Bloque 1, Intervalo, Bloque 2, buscador y favoritas</span>
+        </div>
+        <span class="hub-icon hub-icon-right">▶</span>
+      </a>
+
+      <a class="hub-btn accent-cyan" href="#profesorado">
+        <span class="hub-icon">★</span>
+        <div>
+          <span class="hub-btn-title">Profesorado</span>
+          <span class="hub-btn-desc">Desde 2014, Barby Majule y fotos fijas</span>
+        </div>
+      </a>
+
+      <a class="hub-btn accent-fuchsia" href="#staff">
+        <span class="hub-icon">♥</span>
+        <div>
+          <span class="hub-btn-title">Staff Docente</span>
+          <span class="hub-btn-desc">Anabella Sánchez y las 8 profesoras</span>
+        </div>
+      </a>
+
+      <a class="hub-btn accent-cyan" href="#muestra-2027">
+        <span class="hub-icon">20</span>
+        <div>
+          <span class="hub-btn-title">Rumbo a 2027</span>
+          <span class="hub-btn-desc">Muestra N° 20 e inscripciones</span>
+        </div>
+      </a>
+
+      <a class="hub-btn accent-fuchsia" href="#fotos-videos">
+        <span class="hub-icon">📷</span>
+        <div>
+          <span class="hub-btn-title">Fotos y Videos</span>
+          <span class="hub-btn-desc">Reservá el material oficial de la función</span>
+        </div>
+      </a>
+    </nav>
+
+    <!-- 1. ORDEN DE ESCENARIO -->
+    <section class="section-block" id="orden-escenario">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">Programa Oficial · 31 Coreografías</span>
+          <h2 class="section-title">Orden de <span>Escenario</span></h2>
+        </div>
+        <a class="back-top" href="#top">↑ Inicio</a>
+      </div>
+
+      <div class="controls-box">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Buscar por grupo, canción, profesora o solista..."
+          aria-label="Buscar coreografía"
+        />
+        <div class="filter-row">
+          <button type="button" class="filter-btn active" data-filter="all">Todas (31)</button>
+          <button type="button" class="filter-btn" data-filter="b1">Bloque 1 (1–17)</button>
+          <button type="button" class="filter-btn" data-filter="b2">Bloque 2 (18–31)</button>
+          <button type="button" class="filter-btn fav-filter" data-filter="fav">♥ Favoritas (<span id="favCount">0</span>)</button>
+        </div>
+      </div>
+
+      <div id="choreoContainer"></div>
+
+      <div class="finale-note">
+        <strong>Nota de producción:</strong> Al finalizar el N° 31 (<em>Rapsodia Bohemia</em>), todas las alumnas regresan a escena con el vestuario de su última participación para el saludo final.
+      </div>
+    </section>
+
+    <!-- 2. PROFESORADO DE DANZA JAZZ -->
+    <section class="section-block" id="profesorado">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">Formación y Trayectoria</span>
+          <h2 class="section-title">Profesorado de <span>Jazz</span></h2>
+        </div>
+        <a class="back-top" href="#top">↑ Inicio</a>
+      </div>
+
+      <div class="panel-card cyan-border">
+        <span class="role-badge">Estudio Homologado · Fundación Julio Bocca</span>
+        <h3 style="margin: 4px 0 8px; font-size: 1.05rem; font-weight: 800;">Profesorado de Danza Jazz (desde 2014)</h3>
+        <p style="margin: 0; font-size: 0.82rem; line-height: 1.55; color: var(--muted);">
+          El estudio cuenta con homologación de la <strong>Fundación Julio Bocca</strong>, mientras que el <strong>Profesorado de Danza Jazz</strong> es una formación propia del instituto que dictamos ininterrumpidamente desde <strong>2014</strong>, con numerosas egresadas a lo largo de estos años.
+        </p>
+        <ul class="facts-list">
+          <li><strong>Evaluación externa:</strong> hace ya <strong>3 años</strong> que evalúa a nuestras alumnas la coreógrafa <strong>Barby Majule</strong>.</li>
+          <li><strong>Estructura formativa:</strong> incluye <strong>2 años preparatorios</strong> (según edad) y <strong>5 años de ciclo profesional</strong>.</li>
+          <li><strong>Inicio:</strong> puede comenzarse incluso sin experiencia previa (desde los 7 años en clase según el caso y aproximadamente desde los 9 años para rendir examen).</li>
+        </ul>
+      </div>
+
+      <div class="panel-card fuchsia-border">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+          <div>
+            <span class="section-tag" style="margin-bottom: 2px;">Galería Fija del Profesorado</span>
+            <h3 style="margin: 0; font-size: 1rem; font-weight: 800;">Exámenes, Egresadas y Encuentros</h3>
+          </div>
+          <span style="font-size: 0.68rem; font-weight: 700; color: var(--cyan);">9 fotos · Solo lectura</span>
+        </div>
+        <p style="margin: 6px 0 0; font-size: 0.76rem; color: var(--muted);">
+          Tocá cualquier imagen para verla ampliada.
+        </p>
+
+        <div class="gallery-grid" id="profesoradoGallery"></div>
+      </div>
+    </section>
+
+    <!-- 3. STAFF DOCENTE -->
+    <section class="section-block" id="staff">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">Equipo Completo 2026</span>
+          <h2 class="section-title">Staff <span>Docente</span></h2>
+        </div>
+        <a class="back-top" href="#top">↑ Inicio</a>
+      </div>
+
+      <div class="director-box">
+        <span class="role-badge">Dirección General · Desde 2008</span>
+        <div style="font-size: 1.15rem; font-weight: 900; color: var(--white);">Anabella Sánchez</div>
+        <div style="font-size: 0.8rem; color: var(--cyan); font-weight: 600; margin-top: 3px;">
+          Directora de Instituto Mussas · Profesora de Baile +40 / +30
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="staff-grid">
+          <div class="staff-item">
+            <div class="staff-name">Micaela García</div>
+            <div class="staff-area">Jazz Infantil, Juveniles, Principiante Adultos, Profesorado de Jazz y Solos</div>
+          </div>
+          <div class="staff-item">
+            <div class="staff-name">Candela Rivas</div>
+            <div class="staff-area">Jazz Infantil Avanzado, Jazz Teens Avanzado y Urban Kids</div>
+          </div>
+          <div class="staff-item">
+            <div class="staff-name">Martina de Simone</div>
+            <div class="staff-area">Coreo Infantil y Coreo Babys</div>
+          </div>
+          <div class="staff-item">
+            <div class="staff-name">Sofía Pérez</div>
+            <div class="staff-area">Contemporáneo y Danza Clásica Infantil</div>
+          </div>
+          <div class="staff-item">
+            <div class="staff-name">Liliana Campos</div>
+            <div class="staff-area">Danza Clásica Adolescentes y Adultos</div>
+          </div>
+          <div class="staff-item">
+            <div class="staff-name">Victoria Barone</div>
+            <div class="staff-area">Comedia Musical Infantil</div>
+          </div>
+          <div class="staff-item">
+            <div class="staff-name">Sol Uva</div>
+            <div class="staff-area">Gimnasia Rítmica</div>
+          </div>
+          <div class="staff-item">
+            <div class="staff-name">Candela Rondomanskas</div>
+            <div class="staff-area">Urban Crew</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MUESTRA N° 20 / 2027 E INSCRIPCIONES -->
+    <section class="section-block" id="muestra-2027">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">Ciclo 2027 · Edición Especial</span>
+          <h2 class="section-title">Rumbo a la <span>Muestra N° 20</span></h2>
+        </div>
+        <a class="back-top" href="#top">↑ Inicio</a>
+      </div>
+
+      <div class="panel-card fuchsia-border">
+        <h3 style="margin: 0 0 8px; font-size: 1.05rem; font-weight: 800; color: var(--cyan);">
+          Desde 2008 acompañando personas
+        </h3>
+        <p style="margin: 0 0 10px; font-size: 0.82rem; line-height: 1.55; color: var(--muted);">
+          Abrimos nuestras puertas en <strong>2008</strong> y realizamos nuestra primera muestra ese mismo año. Hoy celebramos la <strong>Muestra N° 19</strong> y nos preparamos para vivir en <strong>2027</strong> nuestra <strong>Muestra N° 20</strong>.
+        </p>
+        <p style="margin: 0; font-size: 0.82rem; line-height: 1.55; color: var(--white);">
+          En Mussas acompañamos a cada persona con cariño y respeto para que disfrute bailar, gane confianza, haga amigas, crezca a su propio ritmo y sienta el estudio como su casa.
+        </p>
+
+        <div class="disc-grid">
+          <span class="disc-chip">Mini Artistas (3 a 6)</span>
+          <span class="disc-chip">Coreo Babies</span>
+          <span class="disc-chip">Urban Kids / Crew</span>
+          <span class="disc-chip">Gimnasia Rítmica</span>
+          <span class="disc-chip">Comedia Musical</span>
+          <span class="disc-chip">Danza Clásica</span>
+          <span class="disc-chip">Jazz Infantil / Teens / +15</span>
+          <span class="disc-chip">Contemporáneo</span>
+          <span class="disc-chip">Baile +30 / +40</span>
+        </div>
+
+        <a
+          class="btn-wa"
+          href="https://wa.me/5491141631944?text=Hola%20Mussas!%20Quer%C3%ADa%20consultar%20por%20las%20clases%20y%20la%20Muestra%20N%C2%B0%2020%20(2027)."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Consultar por WhatsApp · 011 4163-1944
+        </a>
+      </div>
+    </section>
+
+    <!-- 5. RESERVA DE FOTOS Y VIDEOS DE LA FUNCIÓN -->
+    <section class="section-block" id="fotos-videos">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">Registro Oficial de la Muestra</span>
+          <h2 class="section-title">Reserva de <span>Fotos y Videos</span></h2>
+        </div>
+        <a class="back-top" href="#top">↑ Inicio</a>
+      </div>
+
+      <div class="panel-card cyan-border">
+        <h3 style="margin: 0 0 8px; font-size: 1.02rem; font-weight: 800;">
+          Encargá el material fotográfico y audiovisual
+        </h3>
+        <p style="margin: 0 0 14px; font-size: 0.82rem; line-height: 1.5; color: var(--muted);">
+          Completá el formulario oficial para reservar y encargar las fotos y videos de la Muestra Anual N° 19.
+        </p>
+
+        <a
+          class="btn-primary-cyan"
+          href="https://forms.gle/9o55TDKFNjKuvwye9"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Reservar Fotos y Videos de la Función ↗
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- Lightbox para ver fotos ampliadas -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="" alt="Foto del Profesorado de Danza Jazz" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+      <button type="button" class="btn-primary-cyan" onclick="closeLightbox()">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- Dock inferior -->
+  <nav class="bottom-dock" aria-label="Navegación inferior">
+    <div class="bottom-dock-inner">
+      <a class="dock-link" href="#top"><span>⌂</span><span>Inicio</span></a>
+      <a class="dock-link" href="#orden-escenario"><span>♪</span><span>Orden</span></a>
+      <a class="dock-link" href="#profesorado"><span>★</span><span>Prof. Jazz</span></a>
+      <a class="dock-link" href="#staff"><span>♥</span><span>Staff</span></a>
+      <a class="dock-link" href="#fotos-videos"><span>📷</span><span>Fotos/Vid</span></a>
+    </div>
+  </nav>
+
+  <script>
+    const CHOREOGRAPHIES = [
+      { n: "01", block: "b1", group: "Jazz Infantil", song: "Aladdin", prof: "Micaela García" },
+      { n: "02", block: "b1", group: "Jazz Juveniles", song: "Michael", prof: "Micaela García" },
+      { n: "03", block: "b1", group: "Coreo Infantil", song: "Team Beach Movie", prof: "Martina de Simone" },
+      { n: "04", block: "b1", group: "Jazz Principiante Adultos", song: "Uptown Funk", prof: "Micaela García" },
+      { n: "05", block: "b1", group: "Comedia Musical Infantil", song: "Baltimore", prof: "Victoria Barone" },
+      { n: "06", block: "b1", group: "Profesorado de Danza Jazz", song: "Hey Pachuco", prof: "Micaela García" },
+      { n: "07", block: "b1", group: "Jazz Infantil Avanzado", song: "Calabria 2007", prof: "Candela Rivas" },
+      { n: "08", block: "b1", group: "Urban Kids", song: "Qué Calor", prof: "Candela Rivas" },
+      { n: "09", block: "b1", group: "Coreo Babys", song: "Margarita", prof: "Martina de Simone" },
+      { n: "10", block: "b1", group: "Jazz Teens Avanzado", song: "Abel Pintos", prof: "Candela Rivas" },
+      { n: "11", block: "b1", group: "Urban Crew", song: "Compe", prof: "Candela Rondomanskas" },
+      { n: "12", block: "b1", group: "Contemporáneo", song: "Clandestina", prof: "Sofía Pérez" },
+      { n: "13", block: "b1", group: "Gimnasia Rítmica", song: "Diamonds", prof: "Sol Uva" },
+      { n: "14", block: "b1", group: "Profesorado de Danza Jazz", song: "Spiderman", prof: "Micaela García" },
+      { n: "15", block: "b1", group: "Baile +40", song: "Grease", prof: "Anabella Sánchez" },
+      { n: "16", block: "b1", group: "Solo (Lara Serra)", song: "Solo", prof: "Micaela García" },
+      { n: "17", block: "b1", group: "Danza Clásica Adolescentes y Adultos", song: "Sinfonía Nro. 40 (Mozart)", prof: "Liliana Campos" },
+      { n: "18", block: "b2", group: "Jazz Infantil Avanzado", song: "Boxeadoras", prof: "Candela Rivas" },
+      { n: "19", block: "b2", group: "Baile +40", song: "Mix Pop 90's", prof: "Anabella Sánchez" },
+      { n: "20", block: "b2", group: "Jazz Juveniles", song: "Malo", prof: "Micaela García" },
+      { n: "21", block: "b2", group: "Comedia Musical Infantil", song: "Un Millón de Sueños", prof: "Victoria Barone" },
+      { n: "22", block: "b2", group: "Urban Kids", song: "Mix Reggaetón", prof: "Candela Rivas" },
+      { n: "23", block: "b2", group: "Urban Crew", song: "Limbo / Danza Kuduro", prof: "Candela Rondomanskas" },
+      { n: "24", block: "b2", group: "Jazz Teens Avanzado", song: "Circus", prof: "Candela Rivas" },
+      { n: "25", block: "b2", group: "Coreo Infantil", song: "Toy Story", prof: "Martina de Simone" },
+      { n: "26", block: "b2", group: "Solo (Candela Martínez)", song: "Solo", prof: "Micaela García" },
+      { n: "27", block: "b2", group: "Profesorado de Danza Jazz", song: "Niño", prof: "Micaela García" },
+      { n: "28", block: "b2", group: "Coreo Babys", song: "Río", prof: "Martina de Simone" },
+      { n: "29", block: "b2", group: "Contemporáneo", song: "De Mí", prof: "Sofía Pérez" },
+      { n: "30", block: "b2", group: "Danza Clásica Infantil", song: "Vals de las Horas", prof: "Sofía Pérez" },
+      { n: "31", block: "b2", group: "Danza Clásica Adolescentes y Adultos", song: "Rapsodia Bohemia", prof: "Liliana Campos" }
+    ];
+
+    /* Nombres exactos según el listado de archivos de la carpeta */
+    const PROFESORADO_PHOTOS = [
+      { src: "Screenshot_20261205_204552_Photos.jpg", caption: "Profesorado de Danza Jazz — Registro 1" },
+      { src: "Screenshot_20261205_204702_Photos.jpg", caption: "Profesorado de Danza Jazz — Registro 2" },
+      { src: "Screenshot_20261205_204852_Photos.jpg", caption: "Profesorado de Danza Jazz — Registro 3" },
+      { src: "Screenshot_20261205_205053_Photos.jpg", caption: "Profesorado de Danza Jazz — Registro 4" },
+      { src: "Screenshot_20261205_205203_Photos.jpg", caption: "Profesorado de Danza Jazz — Registro 5" },
+      { src: "Screenshot_20261205_205342_Photos.jpg", caption: "Profesorado de Danza Jazz — Registro 6" },
+      { src: "Screenshot_20261205_205659_Photos.jpg", caption: "Profesorado de Danza Jazz — Registro 7" },
+      { src: "Screenshot_20261205_210237_WhatsAppBusiness.jpg", caption: "Profesorado de Danza Jazz — Registro 8" },
+      { src: "Screenshot_20261205_210402_WhatsAppBusiness.jpg", caption: "Profesorado de Danza Jazz — Registro 9" }
+    ];
+
+    let currentFilter = "all";
+    let favorites = new Set();
+
+    try {
+      const savedFavs = JSON.parse(localStorage.getItem("mussas_2026_favs") || "[]");
+      if (Array.isArray(savedFavs)) favorites = new Set(savedFavs);
+    } catch (e) {}
+
+    function saveFavorites() {
+      try {
+        localStorage.setItem("mussas_2026_favs", JSON.stringify(Array.from(favorites)));
+      } catch (e) {}
+      document.getElementById("favCount").textContent = favorites.size;
+    }
+
+    function toggleFav(num) {
+      if (favorites.has(num)) {
+        favorites.delete(num);
+      } else {
+        favorites.add(num);
+      }
+      saveFavorites();
+      renderChoreos();
+    }
+
+    function cardHTML(item) {
+      const isFav = favorites.has(item.n);
+      return `
+        <article class="choreo-card ${isFav ? "is-fav" : ""}">
+          <div class="choreo-num">
+            <small>N°</small>
+            ${item.n}
+          </div>
+          <div class="choreo-info">
+            <div class="choreo-group">${item.group}</div>
+            <div class="choreo-song">♪ ${item.song}</div>
+            <div class="choreo-prof">Prof. ${item.prof}</div>
+          </div>
+          <button
+            type="button"
+            class="fav-btn ${isFav ? "active" : ""}"
+            aria-label="${isFav ? "Quitar de favoritas" : "Marcar como favorita"} N° ${item.n}"
+            onclick="toggleFav('${item.n}')"
+          >♥</button>
+        </article>
+      `;
+    }
+
+    function renderChoreos() {
+      const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const container = document.getElementById("choreoContainer");
+
+      const matches = CHOREOGRAPHIES.filter((item) => {
+        if (currentFilter === "b1" && item.block !== "b1") return false;
+        if (currentFilter === "b2" && item.block !== "b2") return false;
+        if (currentFilter === "fav" && !favorites.has(item.n)) return false;
+        if (!query) return true;
+        return (
+          item.n.toLowerCase().includes(query) ||
+          item.group.toLowerCase().includes(query) ||
+          item.song.toLowerCase().includes(query) ||
+          item.prof.toLowerCase().includes(query)
+        );
+      });
+
+      if (matches.length === 0) {
+        container.innerHTML = `<div class="empty-msg">No se encontraron coreografías con ese criterio.</div>`;
+        return;
+      }
+
+      const b1 = matches.filter((m) => m.block === "b1");
+      const b2 = matches.filter((m) => m.block === "b2");
+      let html = "";
+
+      if (b1.length > 0) {
+        html += `<div class="block-banner b1"><span>Bloque 1</span><span>${b1.length} ${b1.length === 1 ? "coreo" : "coreos"}</span></div>`;
+        html += b1.map(cardHTML).join("");
+      }
+
+      if (b1.length > 0 && b2.length > 0 && !query && currentFilter === "all") {
+        html += `<div class="interval-box">✦ Intervalo ✦</div>`;
+      }
+
+      if (b2.length > 0) {
+        html += `<div class="block-banner b2"><span>Bloque 2</span><span>${b2.length} ${b2.length === 1 ? "coreo" : "coreos"}</span></div>`;
+        html += b2.map(cardHTML).join("");
+      }
+
+      container.innerHTML = html;
+    }
+
+    function renderGallery() {
+      const gallery = document.getElementById("profesoradoGallery");
+      gallery.innerHTML = PROFESORADO_PHOTOS.map((photo, idx) => `
+        <button
+          type="button"
+          class="gallery-thumb"
+          aria-label="Ampliar foto ${idx + 1}: ${photo.caption}"
+          onclick="openLightbox(${idx})"
+        >
+          <img src="${photo.src}" alt="${photo.caption}" loading="lazy" />
+        </button>
+      `).join("");
+    }
+
+    function openLightbox(idx) {
+      const photo = PROFESORADO_PHOTOS[idx];
+      if (!photo) return;
+      document.getElementById("lightboxImg").src = photo.src;
+      document.getElementById("lightboxCaption").textContent = photo.caption;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox(event) {
+      if (event && event.target !== document.getElementById("lightbox")) return;
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.getAttribute("data-filter");
+        renderChoreos();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderChoreos);
+
+    saveFavorites();
+    renderChoreos();
+    renderGallery();
+  </script>
+</body>
+</html>
